@@ -2,37 +2,53 @@
 title: From Pixels to Patrols
 slug: from-pixels-to-patrols
 topicIds: [mathematical-thinking]
-summary: An evidence-bounded editorial record of a calibration-aware synthetic camera-trap pipeline that connects class probabilities to cell-level uncertainty and constrained patrol allocation.
+summary: An AI4Nature@AVSS 2026 workshop paper on how calibrating image probabilities changes patrol allocation in simulated camera-trap networks. Published by IEEE.
 year: 2026
-lastUpdated: 2026-11-28
-status: Accepted
+lastUpdated: 2026-12-19
+status: Published
+paperUrl: https://doi.org/10.1109/AVSS69871.2026.11814944
+projectUrl: https://skckenneth.github.io/research-blog/writing/from-pixels-to-patrols/
+teachingUrl: https://skckenneth.github.io/teaching/student-research-studio/
 featured: false
-topics: [Conservation Technology, Probability Calibration]
+topics: [Conservation Technology, Probability Calibration, Student research, Reliability and Uncertainty, Environmental Modeling]
 methods: [Temperature scaling, Monotone Platt calibration, Poisson-binomial intervals, Constrained resource allocation]
-researchQuestion: How can miscalibrated image probabilities propagate into spatial risk estimates and a fixed-budget patrol decision in a controlled synthetic experiment?
-dataType: Twenty synthetic four-class camera-trap networks with 400 spatial cells each
+researchQuestion: With a fixed patrol budget, how do errors in image probabilities affect estimated risk and patrol assignments in a simulated landscape?
+dataType: 20 synthetic camera-trap networks, each with four classes and 400 spatial cells
 codeAvailable: false
 dataAvailable: false
 studentSuitable: true
 period: 2026
-validation: The official workshop programme and publication conditions were refreshed on 2026-08-30; all numerical findings remain manuscript-reported and were not independently reproduced.
+validation: IEEE and the workshop programme confirm the publication and presentation details. The numerical results come from the manuscript and have not been independently reproduced.
 keyFindings:
-  - The manuscript reports that task-specific calibration reduced synthetic oracle-relative patrol regret from 2.64 percent to 0.33 percent across twenty seeded networks.
-  - The manuscript reports held-out calibrated interval coverage of 0.932 for a nominal 0.90 interval, while explicitly declining a distribution-free guarantee.
+  - Across 20 simulated networks, the manuscript reports that task-specific calibration reduced patrol regret relative to the simulated oracle from 2.64% to 0.33%.
+  - For intervals targeting 90% coverage, the reported coverage on held-out data was 93.2%. This observation gives no distribution-free guarantee.
 limitations:
-  - The study uses synthetic classifier outputs and landscapes; it includes no real images, patrol logs, named protected area, or field validation.
-  - Human presence is a risk proxy rather than a poacher label, and the allocation model omits routes, authorised-person context, terrain, safety, and behavioural adaptation.
-  - The code, environment, complete seeds, and numerical outputs were not independently verified for the public note.
-  - The oral presentation is confirmed; proceedings publication, IEEE Xplore indexing and DOI remain unverified.
+  - Both classifier outputs and landscapes are synthetic. The study uses no field images, patrol logs or data from a specific protected area.
+  - Human presence serves as a risk indicator. It cannot identify poachers. The model omits routes, authorised access, terrain, safety and behavioural adaptation.
+  - The public account reports the authors’ results. It does not independently verify the code, software environment, full set of random seeds or numerical outputs.
 redirectFrom: []
 ---
 
-## Editorial overview
+## From a camera image to a patrol decision
 
-Read [From Pixels to Patrols: Why Calibration Changes a Synthetic Patrol Plan](/writing/from-pixels-to-patrols/) for the full probability-to-decision chain, newly drawn explanatory diagrams, manuscript-reported results, and explicit claim boundaries.
+The experiment simulated the probabilities that an image classifier would assign to four classes. The team combined these probabilities to estimate risk in each cell and then allocated a fixed patrol budget. We compared the assignments before and after calibration.
 
-The [official AI4Nature@AVSS 2026 programme](https://www.ai4nature.tech/program.html) lists the work as Paper ID 7 in Oral Session 1A on 31 August 2026. The students completed the English oral presentation on 31 August 2026, as confirmed by the [school report](https://www.cdsj5.edu.mo/cht/apps/detail/?id=1902&pa=1). Proceedings publication, IEEE Xplore indexing and DOI assignment remain pending confirmation.
+The article [From Pixels to Patrols: Why Calibration Changes a Synthetic Patrol Plan](/research-blog/writing/from-pixels-to-patrols/) follows the calculation from image probabilities to patrol decisions. Its diagrams were drawn for the article. The camera-ready PDF and its figures are not reproduced here.
 
-The official call states that accepted papers are intended for the AVSS proceedings and IEEE Xplore, conditional on the required full paper registration and conference process. IEEE's general guidance is approximately 30–60 days after it receives proceedings, which may itself be weeks after the event; this is a monitoring range, not a promised AVSS publication date.
+## Authors and publication
 
-The supplied camera-ready PDF is not distributed here, and none of its figures were extracted. Public graphics are new editorial explanations.
+**[From Pixels to Patrols: A Calibration-Aware Sensor Fusion Pipeline for Camera-Trap-Driven Anti-Poaching Resource Allocation](https://ieeexplore.ieee.org/document/11814944)**
+
+Ka Hin Chan, Long Nam Ao, Weng Kin Loi, Long Tin Tse, and Sok Kin Cheng. IEEE, *2026 International Conference on Advanced Visual and Signal-Based Systems (AVSS)*, pp. 1–6. [DOI 10.1109/AVSS69871.2026.11814944](https://doi.org/10.1109/AVSS69871.2026.11814944)
+
+The authors are affiliated with St. Joseph Diocesan College (The Fifth School), Macao SAR, China. Sok Kin Cheng is the corresponding author and [student research mentor](/teaching/student-research-studio/).
+
+On 31 August 2026, the students gave an [oral presentation in English](https://www.cdsj5.edu.mo/cht/apps/detail/?id=1902&pa=1) at the AI4Nature workshop at AVSS as [paper 7 in Oral Session 1A](https://www.ai4nature.tech/program.html). IEEE published the workshop paper in the AVSS 2026 proceedings.
+
+## Technical record
+
+The research article explains the calculation and its limits. The original code and simulation files are not distributed here.
+
+## Research programmes
+
+[Reliability and Uncertainty](/research-portfolio/research/reliability-uncertainty/) · [Environmental Modeling](/research-portfolio/research/environmental-modeling/)

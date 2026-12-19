@@ -158,3 +158,7 @@
   .kc-hero .kc-wrap,.kc-finder { display:block }
   .kc-groups li,#kc-hits li { break-inside:avoid }
 }
+.content-shell .metadata dd {min-width:0;overflow-wrap:anywhere}
+@media (min-width:761px) and (max-width:1150px){
+  .content-shell .metadata div {grid-template-columns:minmax(0,1fr);gap:.2rem}
+}

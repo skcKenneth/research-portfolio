@@ -3,56 +3,67 @@ title: 當太陽能發電急升急跌
 slug: when-solar-power-changes-fast
 topicIds: [cities-engineering, risk-decisions, teaching-research-practice]
 sourceSlug: when-solar-power-changes-fast
-summary: 已於 ADMA 2026 論文集出版的短論文，研究太陽能預測區間的條件可靠性。五站比較分開一致的校準改善，以及困難事件下仍未達到的絕對可靠性。
+summary: 這篇 ADMA 2026 短論文檢驗五個太陽能站點的預測區間。校準改善了覆蓋率，在發電量急變等情況下仍有明顯不足。
 year: 2026
 date: 2026-09-09
-lastUpdated: 2026-11-28
+lastUpdated: 2026-12-19
 status: Published
 paperUrl: https://doi.org/10.1007/978-981-92-7741-4_26
 featured: false
 draft: false
-topics: [太陽能預測, 不確定性量化, 學生研究]
+topics: [太陽能預測, 不確定性量化, 學生研究, 可靠性與不確定性, 環境建模]
 methods: [共形化分位數迴歸, 描述量分數校準, 時序評估, 站點級配對比較]
-researchQuestion: 校準改善能否在不同太陽能站點的 ramp 與感測特徵移除情境中保留，而改善後的區間是否符合預設的條件可靠性檢查？
-dataType: 中國國家電網公開太陽能數據，2019–2020 年、15 分鐘取樣；五個確認站點、四折、兩個預測期
+researchQuestion: 當太陽能發電量急變或缺少部分感測輸入時，校準後的預測區間能否在每個站點都達到可靠性目標？
+dataType: 中國國家電網公開太陽能數據，涵蓋 2019–2020 年五個確認站點，每 15 分鐘記錄一次
 codeAvailable: true
 dataAvailable: true
 studentSuitable: true
 repositoryUrl: https://github.com/skcKenneth/solar-ramp-reliability/tree/19f6075edf642160be27e06692f4b78201d9ff57
-projectUrl: https://skckenneth.github.io/zh/writing/when-solar-power-changes-fast/
+projectUrl: https://skckenneth.github.io/research-blog/zh/writing/when-solar-power-changes-fast/
 teachingUrl: https://skckenneth.github.io/zh/teaching/student-research-studio/
 heroImage: /images/adma-solar-intervals/04-paired-stations.svg
 period: 2026
-validation: 為雙語文章及圖像重新聚合論文引用公開版本的已保存結果，沒有重新訓練或修改已提交論文。重複單位是站點，不是時間戳或時間折。
+validation: 雙語文章與圖表按論文引用的公開版本重新彙整已保存的結果，沒有重新訓練模型。分析以站點為重複單位。
 keyFindings:
-  - Descriptor CQR 令五站全部改善；15／60 分鐘的平均最差群組欠覆蓋減少 0.110／0.080。
-  - 最差群組覆蓋率仍為 0.470／0.537，標稱目標為 0.90；沒有可部署候選符合所有站點的絕對可靠性準則。
-  - Descriptor 區間更寬，但整體 proper score 改善；部分非 ramp 比較仍有不利的效率結果。
+  - Descriptor CQR 改善了五個站點各自最差組別的結果。預測未來 15 及 60 分鐘時，平均覆蓋率缺口分別縮小 0.110 及 0.080。
+  - 最差組別的覆蓋率仍分別只有 0.470 及 0.537，低於標稱目標 0.90。所有可部署的方法均未能在每個站點達標。
+  - 採用 Descriptor 後，預測區間較寬，整體區間評分有所改善。發電量沒有急變時，部分比較顯示效率下降。
 limitations:
-  - 同一數據集的五個外部站點，不能建立地理、氣候或操作泛化；時間折會重用歷史。
-  - 感測特徵移除不是完整現場停機。自然缺失分析排除當前功率缺失，且只有 CSGS5 有合資格群組。
-  - 未來標籤參考不可部署，只是描述性診斷，不是因果分解或性能上界。
-  - 論文已完成報告及正式出版；資料庫索引尚未核實。
+  - 五個站點均來自同一數據集，未能確定結果可否推廣至其他氣候、地區或運作條件。各時間折會重用歷史資料。
+  - 移除部分感測特徵只模擬了現場故障的部分影響。自然缺失分析排除了缺少當前功率讀數的時點，亦只有 CSGS5 的合資格組別有足夠觀測。
+  - 參考方法用到未來事件標籤，無法在預測當下使用，也無法據此解釋成因或確立表現上限。
 ---
 
-## 有價值的改善，但仍然未夠
+## 覆蓋率要多高才達標？
 
-太陽能預測區間需要在功率快速變化及輸入退化時接受檢查，而不只是在普通與困難情況混合後，看一個平均數。本研究固定底層預測器，在五個確認站點比較按感測條件、風險分層、描述量及滾動歷史進行的校準。
+研究以 90% 為預測區間的標稱覆蓋率，容許每個合資格組別的覆蓋率最多低 10 個百分點，因此把門檻定於 80%。這只是一項探索性檢查，不能據此判定 80% 是否足以應付實際運作。
 
-核心結果是一個區別：Descriptor CQR 改善每個站點的最差群組端點，但所有可部署候選仍未符合絕對可靠性要求。該要求容許相對標稱 0.90 覆蓋率有 0.10 短缺，即 80% 底線。這是刻意寬鬆的研究檢查，不是業界標準，也不代表已足以應付操作需要。
+團隊固定底層預測模型，比較四種區間校準方法。Descriptor CQR 改善了每個站點最差組別的結果，但沒有任何可部署的方法在五個站點全部達標。
 
-詳見長文[當太陽能發電急升急跌：預測區間改善了，為甚麼仍不夠可靠？](/zh/writing/when-solar-power-changes-fast/)，包括模型、八幅研究圖、逐站結果、寬度—評分取捨與自然缺失資料限制。[公開研究版本](https://github.com/skcKenneth/solar-ramp-reliability/tree/19f6075edf642160be27e06692f4b78201d9ff57)提供論文引用的科學材料。
+研究長文[《當太陽能發電急升急跌：預測區間改善了，為甚麼仍不夠可靠？》](/research-blog/zh/writing/when-solar-power-changes-fast/)以八幅圖說明模型，以及區間寬度與覆蓋率之間的取捨。
 
 ## 方法與證據
 
-五個保留站點為 CSGS2、CSGS5、CSGS6、CSGS7 及 CSGS8。四個按時間排列的資料折、兩個預測期，共有 40 個評估組合，不是 40 次獨立重複。Descriptor 使用 LightGBM 分數分位數模型，再按時間順序進行殘差校準，不是近鄰方法。Risk-Mondrian 只在 15 分鐘符合比較準則；Descriptor 在兩個預測期符合；Rolling 兩者都未符合。
+研究涵蓋 CSGS2、CSGS5、CSGS6、CSGS7 和 CSGS8 五個站點。每站按時序分四折測試，每折評估兩個預測時距，共 40 個評估組合。分析以站點為重複單位。
 
-15／60 分鐘下，Descriptor 的平均最差群組短缺改善為 0.110／0.080，剩餘最差短缺仍為 0.430／0.363。不重新擬合的事件門檻敏感度與未來標籤診斷，有助提出下一個問題；自然缺失分析則只適用於樣本足夠、當前功率與未來目標均已觀測的 CSGS5 子集。
+Descriptor 用 LightGBM 估計分數的分位數，再按時間順序校準殘差。Descriptor 在兩個預測時距均通過比較準則，Risk-Mondrian 只在 15 分鐘時通過，Rolling 在兩個時距都未能通過。
+
+預測時距為 15 及 60 分鐘時，最嚴重的覆蓋率缺口仍分別達 0.430 和 0.363。團隊也在不重新擬合模型的條件下改變事件門檻，並另以未來事件標籤作參考。
 
 ## 作者與出版紀錄
 
-正式論文題目：*When Solar Power Changes Fast: A Multi-Site Audit of Prediction-Interval Reliability under Ramp Events and Sensor Degradation*。
+**[When Solar Power Changes Fast: A Multi-site Audit of Prediction-Interval Reliability Under Ramp Events and Sensor Degradation](https://link.springer.com/chapter/10.1007/978-981-92-7741-4_26)**
 
-正式作者次序：**Hong U Lo、Zibo Gao、Peng Chi Lam、Sok Kin Cheng**。所屬機構：St. Joseph Diocesan College (The Fifth School), Macao SAR, China。Sok Kin Cheng 為通訊作者及研究指導老師，教育背景可見[學生研究紀錄](/zh/teaching/student-research-studio/)。
+Hong U Lo、Zibo Gao、Peng Chi Lam、Sok Kin Cheng。 Springer，*Advanced Data Mining and Applications*，ADMA 2026 第三卷，LNAI 17289，第 324–332 頁。 [DOI 10.1007/978-981-92-7741-4_26](https://doi.org/10.1007/978-981-92-7741-4_26)
 
-研究於 **2026 年 9 月 3 日獲 ADMA 2026 Research Track 接納為 Short Paper**，並於 **2026 年 9 月 9 日完成 camera-ready 提交**。學生於 2026 年 11 月 13 日在香港[會議](https://adma2026.github.io/)完成海報報告（[校方報道](https://www.cdsj5.edu.mo/cht/apps/detail/?id=1986&pa=1)）。論文已由 Springer 正式出版，收錄於 ADMA 2026 會議論文集 Part III 的 Lecture Notes in Artificial Intelligence（LNAI）系列：[DOI 10.1007/978-981-92-7741-4_26](https://doi.org/10.1007/978-981-92-7741-4_26)。本頁不聲稱資料庫索引已完成。
+作者均來自 St. Joseph Diocesan College (The Fifth School), Macao SAR, China。Sok Kin Cheng 為通訊作者及[研究指導老師](/zh/teaching/student-research-studio/)。
+
+ADMA 2026 研究組於 2026 年 9 月 3 日接納這篇短論文，團隊於 9 月 9 日提交定稿。Springer 於 11 月 6 日在網上出版，印刷本的出版年份為 2027 年。學生於[2026 年 11 月 13 日在香港](https://www.cdsj5.edu.mo/cht/apps/detail/?id=1986&pa=1)參加[第三場海報報告（第 209 號論文）](https://adma2026.github.io/program_details.html)。
+
+## 技術紀錄
+
+論文引用的版本保存在[公開研究檔案](https://github.com/skcKenneth/solar-ramp-reliability/tree/19f6075edf642160be27e06692f4b78201d9ff57)。雙語文章與圖表使用該版本已保存的結果，沒有為撰寫文章而重新訓練模型。
+
+## 研究主線
+
+[可靠性與不確定性](/research-portfolio/zh/research/reliability-uncertainty/) · [環境建模](/research-portfolio/zh/research/environmental-modeling/)
