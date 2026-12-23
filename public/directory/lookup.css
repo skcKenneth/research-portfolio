@@ -1,0 +1,6 @@
+[data-catalog-filters] .project-lookup {display:grid; gap:.45rem; min-width:0; align-self:start}
+[data-catalog-filters] .project-lookup :is(label,select,input) {min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+[data-catalog-filters] .project-lookup input {font:inherit; font-size:1rem; border:1px solid currentColor; border-radius:.3rem; padding:.5rem .6rem; min-height:2.75rem; color:inherit; background:transparent}
+[data-catalog-filters] .project-lookup small {line-height:1.5; overflow-wrap:anywhere}
+[data-catalog-filters].filter-bar {align-items:start}
+[data-catalog-filters] .project-lookup option[hidden] {display:none}
