@@ -8,7 +8,7 @@ out=ROOT/'dist'
 site=(ROOT/'site.txt').read_text().strip()
 base='' if site=='hub' else '/'+site
 origin='https://skckenneth.github.io'
-known={'junior-math','senior-math','jae-math','research-blog','educational-blog','math-olympiad','research-portfolio','selah','cut-audit-er','gallery','modeling-class'}
+known={'student-research','junior-math','senior-math','jae-math','research-blog','educational-blog','math-olympiad','research-portfolio','selah','cut-audit-er','gallery','modeling-class'}
 def need(ok,why):
  if not ok:raise RuntimeError(why)
 def read(p):return (out/p).read_text('utf8')

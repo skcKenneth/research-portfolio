@@ -55,6 +55,12 @@ def index(site, out):
         if any(s.startswith(('.', '_')) for s in path.relative_to(root).parts):
             continue
         lang = 'zh' if key.startswith(('zh/', 'math-labs/inquiry/')) else 'en'
+        if key in ('index.html', 'zh/index.html') and site == 'research-portfolio':
+            # Both homepages now carry the full CV and bibliography.
+            item = parse(path.read_text('utf-8-sig'), f'/{site}/' + ('zh/' if lang == 'zh' else ''))
+            if item:
+                records[lang].append(item)
+            continue
         if key.removeprefix('zh/') in ('404.html', 'index.html', 'search/index.html'):
             continue
         url = f'/{site}/' + quote(key.removesuffix('/index.html')+'/' if key.endswith('/index.html') else key, safe="/-_.~")
